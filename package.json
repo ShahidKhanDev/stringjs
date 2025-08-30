@@ -1,0 +1,52 @@
+{
+  "name": "@shahid19/stringjs",
+  "version": "0.0.0-development",
+  "description": "Lightweight and type-safe string utility library for JavaScript and TypeScript with 80+ functions.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "homepage": "https://github.com/ShahidKhanDev/stringjs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShahidKhanDev/stringjs.git"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepare": "npm run build",
+    "commit": "git cz",
+    "semantic-release": "semantic-release"
+  },
+  "keywords": [
+    "string",
+    "string-util",
+    "char",
+    "helper",
+    "typescript",
+    "utilities"
+  ],
+  "author": "Shahid Ullah Safi",
+  "license": "MIT",
+  "dependencies": {
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "cz-conventional-changelog": "^3.3.0",
+    "semantic-release": "^24.2.7",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

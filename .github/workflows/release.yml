@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+      - next
+
+permissions:
+  contents: write # allow pushing changelog/package.json commits
+  issues: write # allow creating issues
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # required for semantic-release to analyze all commits
+
+      # Setup Node.js with npm registry
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Build project
+      - name: Build
+        run: npm run build
+
+      # Run semantic-release
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # GitHub auth
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }} # npm auth
+        run: npx semantic-release
